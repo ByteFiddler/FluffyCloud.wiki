@@ -7,7 +7,7 @@ Eclipse Kura on RPI uses the Pi4J library for I/O.
 1. Run:
 ``curl -s get.pi4j.com | sudo bash``
 1. See [http://pi4j.com/install.html](http://pi4j.com/install.html) for reasons
-1. Make sure you have the '1.2-SNAPSHOT' version of pi4j with:
+1. Make sure you have the '1.2-SNAPSHOT' version of Pi4J with:
 ``apt-cache policy pi4j``
 or latest versions of RPI will not work. The Pi4J version in plain Raspbian is also very old.
 
