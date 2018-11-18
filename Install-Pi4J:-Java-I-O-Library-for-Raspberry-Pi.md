@@ -3,7 +3,7 @@ Eclipse Kura on RPI uses the Pi4J library for I/O.
 # Installation
 1. Install JDK with:
 ``sudo apt-get install openjdk-8-jdk-headless``
-1. (I have no idea how Debian handles dependencies, the JDK might be auto-pulled by pi4j)
+1. (I have no idea how Debian handles dependencies, the JDK might be auto-pulled by Pi4J)
 1. Run:
 ``curl -s get.pi4j.com | sudo bash``
 1. See [http://pi4j.com/install.html](http://pi4j.com/install.html) for reasons
