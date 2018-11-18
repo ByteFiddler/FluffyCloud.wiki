@@ -1,4 +1,4 @@
-# [[Home]]
+## [[Home]]
 
 ## Getting started
 1. [[Setup-Raspbian-Lite-on-Raspberry-Pi]]
