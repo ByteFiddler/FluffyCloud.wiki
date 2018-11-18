@@ -1,1 +1,3 @@
 Welcome to the RaspberryPi-Kura wiki!
+
+Follow the Pages on the left side to get started ...
