@@ -5,3 +5,8 @@
 1. (Optional: Pray to your favorite god for the RPI to get an IP by dhcp after the reboot.)
 1. Reboot
 1. In a browser, open: http://IP-of-RPI
+
+
+https://eclipse.github.io/kura/devices/1-gpio-driver.html#drive-a-led-using-the-gpio-driver
+
+https://eclipse.github.io/kura/wires/kura-wires-gpio.html
