@@ -1,0 +1,1 @@
+https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&ved=2ahUKEwi0vtP5-9_eAhXIaFAKHSFuApAQFjACegQIBRAB&url=https%3A%2F%2Ftwitter.com%2Fbankeracom%3Flang%3Dde&usg=AOvVaw19X_YiHUkQyVLmVuPgLys-
