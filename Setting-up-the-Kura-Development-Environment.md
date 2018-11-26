@@ -1,59 +1,21 @@
-This was a bit hacky ...
-OS: Debian in VirtualBox
+# Install Eclipse for Java EE Developers
+Example installation folder: ~/kura/eclipse
 
-See
-https://eclipse.github.io/kura/dev/kura-setup.html#oomph-installer
-and use the 'Oomph installer' with these modifications.
+# Install Kura workspace
+Download the Kura user workspace from:
+[https://www.eclipse.org/kura/downloads.php](https://www.eclipse.org/kura/downloads.php)
 
-* On the last page of the eclipse-installer: Uncheck the box "Start Eclipse when done" (something like that).
+In Eclipse: File -> Import -> General -> Existing Projects into Workspace
+Choose 'archive file' and the downloaded zip file with the Kura user workspace.
+Deselect all projects except:
+* org.eclipse.kura.emulator
+* target-definition
 
-The installer generated ~/kura/iot-kura-develop, modify it with:
+# Configure Eclipse
+1. In project 'target-definition' open file 'kura-equinox_3.12.50.target' (version may differ) and click 'Set as target platform'.
+1. In project 'org.eclipse.kura.emulator', open the file 'src/main/resources/kura.properties'. Uncomment the line with 'kura.primary.network.interface=eth0' and replace 'eth0' with the name of your network interface.
 
-`cd ~/kura/iot-kura-develop`
-
-`KURAPATH=$PWD`
-
-
-`# git clone before eclipse does it on startup`
-
-`mkdir $KURAPATH/git`
-
-`cd $KURAPATH/git`
-
-`git clone https://github.com/eclipse/kura.git`
-
-
-`# create ../kura/target-definition/equinox_3.12.50 with this`
-
-`cd $KURAPATH/git/kura/target-platform`
-
-`mvn -B -Dmaven.test.skip=true clean install`
-
-
-`# replace 'file:///' with 'file:////' in pom.xml`
-
-`cd $KURAPATH/git/kura/kura`
-
-`sed -i 's#file:////#\0/#g' pom.xml`
-
-
-`# create symlinks for kura/emulator in kura/kura`
-
-`# kura in eclipse will search for stuff there`
-
-`cd $KURAPATH/git/kura/kura`
-
-`for f in emulator/org.eclipse.kura.emulator*; do  ln -s $f .; done`
-
-
-`# move and symlink workspace`
-
-`# kura in eclipse will search for stuff in ${work_dir}/org.*`
-
-`cd $KURAPATH`
-
-`mv ws/.metadata $KURAPATH/git/kura/kura`
-
-`rmdir ws`
-
-`ln -s git/kura/kura ./ws`
+# Additional projects
+Anything else is optional, these sub-projects from [https://github.com/eclipse/kura](https://github.com/eclipse/kura) provide a good start to writing drivers:
+* DummyDriver: kura/kura/examples/org.eclipse.kura.wire.devel.component.provider/
+* GPIODriver: kura/kura/org.eclipse.kura.driver.gpio.provider/
