@@ -43,7 +43,7 @@ sudo apt-get --yes install f2fs-tools
 sudo mkfs.f2fs -l gluster $PART
 
 # create mountpoint for partition and mount it
-sudo mkdir $MOUNT_PART
+sudo mkdir -p $MOUNT_PART
 echo "$PART $MOUNT_PART f2fs defaults 1 2" | sudo tee -a /etc/fstab > /dev/null
 sudo mount $MOUNT_PART
 
@@ -51,10 +51,10 @@ sudo mount $MOUNT_PART
 sudo apt-get --yes install glusterfs-server
 
 # folder for gluster volume inside partition
-sudo mkdir $MOUNT_PART/$VOL
+sudo mkdir -p $MOUNT_PART/$VOL
 
 # mountpoint for gluster volume
-sudo mkdir $MOUNT_VOL
+sudo mkdir -p $MOUNT_VOL
 ```
 
 ## Gluster cluster setup
