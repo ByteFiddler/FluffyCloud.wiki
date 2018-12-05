@@ -102,8 +102,8 @@ VOL=kura
 MOUNT_VOL=/mnt/$VOL
 
 # add volume to fstab
-echo "${hostname}:/$VOL $MOUNT_VOL glusterfs defaults,_netdev,noauto,x-systemd.automount 0 0" | sudo tee -a /etc/fstab > /dev/null
+echo "$(hostname):/$VOL $MOUNT_VOL glusterfs defaults,_netdev,noauto,x-systemd.automount 0 0" | sudo tee -a /etc/fstab > /dev/null
 
 # mount volume
-mount $MOUNT_VOL
+sudo mount $MOUNT_VOL
 ```
