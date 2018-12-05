@@ -1,8 +1,8 @@
-**_Note: Not running Gluster daemon in a Docker container is simpler and performance might be better._**
+_Note: Not running Gluster daemon in a Docker container is simpler and performance might be better._
 
 # Setup shared storage with GlusterFS
 
-## hosts file
+## Hosts file
 Add the IP and hostnames of the 2 RPIs to each RPIs /etc/host file.
 
 Example:
@@ -12,62 +12,97 @@ $ tail -n 2 /etc/hosts
 192.168.0.21  rpi-2
 ```
 
-## partition
-Create a blank partition on each RPI.
+## Partition
+_Note: Gluster complains when shared volumes are created on the root partition. This can be overriden with --force._
 
-Use the SDcard where Raspbian is installed or use an USB stick.
+**Preparation:**
 
+On each RPI: Create a blank partition on each RPI. Use the SDcard where Raspbian is installed or use an USB stick.
+
+**Info**
 This example uses the F2FS file-system, but any other FS which supports [extended file attributes](https://en.wikipedia.org/wiki/Extended_file_attributes) is fine too.
 
-Also make sure Raspbian can handle the FS, i. e. install the tools:
+Also make sure Raspbian can handle the FS, i. e. install the tools.
+
+## Initial setup
+On each RPI: run ...
 ```
 # the partition as variable
-GLUSTER_PART=/dev/mmcblk0p3
+PART=/dev/mmcblk0p3
+# PART=/dev/mmcblk0p8
 
-# other RPIs hostnames
-GLUSTER_NODES="rpi-2"
+# gluster volume name
+VOL=kura
 
-# this RPIs hostname
-GLUSTER_NODES+=" $(hostname)"
+# mountpoint for partition
+MOUNT_PART=/mnt/gluster
+
+# mountpoint for gluster volume
+MOUNT_VOL=/mnt/$VOL
 
 # format partition
 sudo apt-get install f2fs-tools
-sudo mkfs.f2fs -l gluster $GLUSTER_PART
+sudo mkfs.f2fs -l gluster $PART
 
 # create mountpoint for partition and mount it
-sudo mkdir /mnt/gluster
-sudo echo "$GLUSTER_PART /mnt/gluster f2fs defaults 1 2" >> /etc/fstab
-sudo mount /mnt/gluster
+sudo mkdir $MOUNT_PART
+echo "$PART $MOUNT_PART f2fs defaults 1 2" | sudo tee -a /etc/fstab > /dev/null
+sudo mount $MOUNT_PART
 
-apt-get install glusterfs-server
-PARTUUID=c2f6a79d-03 /mnt/GlusterFS f2fs defaults 1 2
+# install gluster
+sudo apt-get install glusterfs-server
+
+# folder for gluster volume inside partition
+sudo mkdir $MOUNT_PART/$VOL
+
+# mountpoint for gluster volume
+sudo mkdir $MOUNT_VOL
 ```
 
+## Gluster cluster setup
+After setup on all RPIs - run on each RPI ...
 
+```
+# all RPIs hostnames, space separated
+NODES="RaspbianPi3Bplus raspberrypi"
 
+# probe other nodes
+for node in $NODES; do
+	if [ $node -ne $(hostname) ]; then
+		sudo gluster peer probe $node
+	fi
+done
+```
 
-## install gluster
-```sudo apt-get install glusterfs-server```
+## Gluster volume
+On one RPI, run ...
 
-## Connect Gluster nodes
-On each RPI, probe the other:
+```
+# all RPIs hostnames, space separated
+NODES="RaspbianPi3Bplus raspberrypi"
 
-```sudo gluster peer probe rpi-1```
+# gluster volume name
+VOL=kura
 
-and
+# mountpoint for partition
+MOUNT_PART=/mnt/gluster
 
-```sudo gluster peer probe rpi-2```
+sudo gluster volume create $VOL replica $(echo $NODES | wc -w) ${NODES// /:$MOUNT_PART\/$VOL }:$MOUNT_PART/$VOL
+sudo gluster volume start $VOL
+```
 
-## mount volumes
-create a mountpoint for the partition with
+## Mount Gluster volume
+On each RPIU, mount the volume with:
+```
+# gluster volume name
+VOL=kura
 
-```sudo mkdir /mnt/GlusterFS```
+# mountpoint for gluster volume
+MOUNT_VOL=/mnt/$VOL
 
-Add the partition to /etc/fstab. Add something like:
+# add volume to fstab
+echo "${hostname}:/$VOL $MOUNT_VOL glusterfs defaults,_netdev,noauto,x-systemd.automount 0 0" | sudo tee -a /etc/fstab > /dev/null
 
-```PARTUUID=c2f6a79d-03 /mnt/GlusterFS f2fs defaults 1 2```
-
-Mount the partition:
-
-```sudo mount /mnt/GlusterFS```
-
+# mount volume
+mount $MOUNT_VOL
+```
