@@ -1,4 +1,4 @@
-Note: Not running Gluster daemon in a Docker container is simpler and performance might be better.
+**_Note: Not running Gluster daemon in a Docker container is simpler and performance might be better._**
 
 # Setup shared storage with GlusterFS
 
