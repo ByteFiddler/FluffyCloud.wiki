@@ -55,6 +55,9 @@ sudo mkdir -p $MOUNT_PART/$VOL
 
 # mountpoint for gluster volume
 sudo mkdir -p $MOUNT_VOL
+
+# restart gluster daemon to make sure
+sudo systemctl restart glusterfs-server.service
 ```
 
 ## Gluster cluster setup
