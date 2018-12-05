@@ -20,16 +20,14 @@ _Note: Gluster complains when shared volumes are created on the root partition. 
 On each RPI: Create a blank partition on each RPI. Use the SDcard where Raspbian is installed or use an USB stick.
 
 **Info**
-This example uses the F2FS file-system, but any other FS which supports [extended file attributes](https://en.wikipedia.org/wiki/Extended_file_attributes) is fine too.
 
-Also make sure Raspbian can handle the FS, i. e. install the tools.
+This example uses the F2FS file-system, but any other FS which supports [extended file attributes](https://en.wikipedia.org/wiki/Extended_file_attributes) is fine too. Also make sure Raspbian can handle the FS, i. e. install the tools.
 
 ## Initial setup
 On each RPI: run ...
 ```
 # the partition as variable
 PART=/dev/mmcblk0p3
-# PART=/dev/mmcblk0p8
 
 # gluster volume name
 VOL=kura
