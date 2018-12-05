@@ -65,7 +65,7 @@ After setup on all RPIs - run on each RPI ...
 
 ```
 # all RPIs hostnames, space separated
-NODES="RaspbianPi3Bplus raspberrypi"
+NODES="rpi-1 rpi-2"
 
 # probe other nodes
 for node in $NODES; do
@@ -80,7 +80,7 @@ On one RPI, run ...
 
 ```
 # all RPIs hostnames, space separated
-NODES="RaspbianPi3Bplus raspberrypi"
+NODES="rpi-1 rpi-2"
 
 # gluster volume name
 VOL=kura
