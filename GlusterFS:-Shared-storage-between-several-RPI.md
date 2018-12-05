@@ -90,7 +90,7 @@ sudo gluster volume start $VOL
 ```
 
 ## Mount Gluster volume
-On each RPIU, mount the volume with:
+On each RPI, mount the volume with:
 ```
 # gluster volume name
 VOL=kura
