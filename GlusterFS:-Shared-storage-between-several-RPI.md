@@ -39,7 +39,7 @@ MOUNT_PART=/mnt/gluster
 MOUNT_VOL=/mnt/$VOL
 
 # format partition
-sudo apt-get install f2fs-tools
+sudo apt-get --yes install f2fs-tools
 sudo mkfs.f2fs -l gluster $PART
 
 # create mountpoint for partition and mount it
@@ -48,7 +48,7 @@ echo "$PART $MOUNT_PART f2fs defaults 1 2" | sudo tee -a /etc/fstab > /dev/null
 sudo mount $MOUNT_PART
 
 # install gluster
-sudo apt-get install glusterfs-server
+sudo apt-get --yes install glusterfs-server
 
 # folder for gluster volume inside partition
 sudo mkdir $MOUNT_PART/$VOL
