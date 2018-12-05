@@ -66,7 +66,7 @@ NODES="RaspbianPi3Bplus raspberrypi"
 
 # probe other nodes
 for node in $NODES; do
-  if [ $node -ne $(hostname) ]; then
+  if [ $node != $(hostname) ]; then
     sudo gluster peer probe $node
   fi
 done
