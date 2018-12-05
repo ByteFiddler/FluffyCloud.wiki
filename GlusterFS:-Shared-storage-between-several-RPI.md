@@ -107,3 +107,15 @@ echo "$(hostname):/$VOL $MOUNT_VOL glusterfs defaults,_netdev,noauto,x-systemd.a
 # mount volume
 sudo mount $MOUNT_VOL
 ```
+
+# Test
+Create a file in /mnt/kura on one RPI:
+```
+sudo touch /mnt/kura/test
+```
+
+It should show up on the other RPIs:
+```
+ls /mnt/kura/test
+sudo rm /mnt/kura/test
+```
